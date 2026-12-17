@@ -1,0 +1,15 @@
+{
+  "name": "tsumiki2",
+  "version": "0.1.0",
+  "description": "計画→TDD 実装→統合精査の開発フロー、ADR・仕様・躓きの記録、UI デザインの 3 フェーズ設計を支援する",
+  "author": {
+    "name": "makoto kuroeda",
+    "email": "kuroeda.makoto@classmethod.jp"
+  },
+  "homepage": "https://github.com/classmethod/tsumiki",
+  "repository": "https://github.com/classmethod/tsumiki",
+  "license": "MIT",
+  "keywords": ["development-workflow", "tdd", "adr", "specification", "integration-review", "ui-design"],
+  "commands": "./commands/",
+  "skills": "./skills/"
+}

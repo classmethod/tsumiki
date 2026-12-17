@@ -1,0 +1,6 @@
+[tools]
+bun = "1.4.0"
+
+[tasks.test]
+description = "プラグイン自身のテスト(skills と tools)を実行する"
+run = "bun test ./skills ./tools"
