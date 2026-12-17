@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タスク一覧</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../components.css">
+  <style>
+    [data-screen-state][hidden] { display: none; }
+    .state-switch { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2) var(--space-4); background: var(--color-primary-light); }
+    .list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  </style>
+</head>
+<body>
+<!-- 見本の状態の切り替え(#state=default|empty|loading|error)。本番の画面には出さない -->
+<nav class="state-switch" aria-label="状態の切り替え">
+  <a class="nav-link" href="#state=default">Default</a>
+  <a class="nav-link" href="#state=empty">Empty</a>
+  <a class="nav-link" href="#state=loading">Loading</a>
+  <a class="nav-link" href="#state=error">Error</a>
+</nav>
+
+<div class="shell">
+  <header class="shell__header"><span class="h3">Tasks</span></header>
+  <nav class="shell__sidebar" aria-label="メイン">
+    <a class="nav-link" href="#" aria-current="page">一覧</a>
+    <a class="nav-link" href="#">設定</a>
+  </nav>
+  <main class="shell__main">
+    <div class="container stack">
+      <h1 class="h1">タスク一覧</h1>
+      <form class="row" onsubmit="return false">
+        <label class="field"><span class="label">キーワード</span><input class="input" name="q"></label>
+        <button class="btn" data-variant="primary">検索</button>
+      </form>
+
+      <section data-screen-state="default">
+        <ul class="list">
+          <li class="card"><div class="card__body"><p class="body">見積書を送る</p><p class="caption">期限 11/3</p></div></li>
+          <li class="card"><div class="card__body"><p class="body">定例の議事録</p><p class="caption">期限 11/5</p></div></li>
+        </ul>
+      </section>
+
+      <section data-screen-state="empty" hidden>
+        <div class="empty card">
+          <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" stroke-width="2"/></svg>
+          <p class="body-lg">タスクはまだありません</p>
+          <button class="btn" data-variant="primary">タスクを作る</button>
+        </div>
+      </section>
+
+      <section data-screen-state="loading" hidden aria-busy="true">
+        <ul class="list">
+          <li class="card"><div class="card__body"><span class="skeleton"></span><span class="skeleton"></span></div></li>
+          <li class="card"><div class="card__body"><span class="skeleton"></span><span class="skeleton"></span></div></li>
+        </ul>
+      </section>
+
+      <section data-screen-state="error" hidden class="stack">
+        <div class="alert" data-tone="danger" role="alert" data-error-kind="network">
+          <p class="body">一覧を読み込めませんでした。通信を確かめて、もう一度お試しください。</p>
+          <button class="btn" data-variant="secondary" data-size="sm">再読み込み</button>
+        </div>
+        <label class="field" data-error-kind="validation"><span class="label">キーワード</span><input class="input" aria-invalid="true" value="#"><span class="help help--error">記号だけでは検索できません</span></label>
+      </section>
+    </div>
+  </main>
+  <nav class="bottom-nav" aria-label="メイン">
+    <a class="nav-link" href="#" aria-current="page">一覧</a>
+    <a class="nav-link" href="#">設定</a>
+  </nav>
+</div>
+<script>
+  function show() {
+    const m = /state=(\w+)/.exec(location.hash);
+    const want = m ? m[1] : "default";
+    for (const el of document.querySelectorAll("[data-screen-state]")) el.hidden = el.dataset.screenState !== want;
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

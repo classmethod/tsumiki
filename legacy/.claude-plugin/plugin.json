@@ -1,6 +1,6 @@
 {
   "name": "tsumiki-legacy",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Legacy Tsumiki commands (kairo, tdd, direct workflows) provided as an opt-in plugin for backward compatibility",
   "author": {
     "name": "makoto kuroeda",

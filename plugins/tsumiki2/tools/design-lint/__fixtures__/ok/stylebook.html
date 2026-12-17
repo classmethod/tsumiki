@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スタイルブック</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    .sb { display: grid; gap: var(--space-8); padding: var(--space-4); }
+    .sb-section { display: grid; gap: var(--space-4); }
+    .sb-swatch { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .sb-demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .sb-cell { padding: var(--space-2); background: var(--color-primary-light); border-radius: var(--radius-sm); font-size: var(--font-size-caption); }
+  </style>
+</head>
+<body>
+<main class="sb container">
+  <h1 class="h1">スタイルブック</h1>
+
+  <section class="sb-section" data-catalog="typography">
+    <h2 class="h2">タイポグラフィ</h2>
+    <p class="h1">H1 見出し</p>
+    <p class="h2">H2 見出し</p>
+    <p class="h3">H3 見出し</p>
+    <p class="body-lg">Body-lg 本文(大)</p>
+    <p class="body">Body 本文</p>
+    <p class="caption">Caption 注記</p>
+  </section>
+
+  <section class="sb-section" data-catalog="icon">
+    <h2 class="h2">アイコン</h2>
+    <p class="caption">文字の左に置き、間は --space-2。色は文字色(currentColor)を継ぐ。sm 16 / md 20 / lg 24。</p>
+    <div class="sb-demo">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2"/></svg>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2"/></svg>
+      <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2"/></svg>
+    </div>
+  </section>
+
+  <section class="sb-section" data-catalog="button">
+    <h2 class="h2">ボタン</h2>
+    <div class="sb-demo">
+      <button class="btn" data-variant="primary" data-size="md">Primary</button>
+      <button class="btn" data-variant="secondary" data-size="md">Secondary</button>
+      <button class="btn" data-variant="danger" data-size="md">Danger</button>
+    </div>
+    <div class="sb-demo">
+      <button class="btn" data-variant="primary" data-size="sm">Small</button>
+      <button class="btn" data-variant="primary" data-size="md">Medium</button>
+      <button class="btn" data-variant="primary" data-size="lg">Large</button>
+    </div>
+    <div class="sb-demo">
+      <button class="btn" data-variant="primary">Default</button>
+      <button class="btn is-hover" data-variant="primary" data-state="hover">Hover</button>
+      <button class="btn is-active" data-variant="primary" data-state="active">Active</button>
+      <button class="btn is-focus" data-variant="primary" data-state="focus">Focus</button>
+      <button class="btn" data-variant="primary" data-state="disabled" disabled>Disabled</button>
+      <button class="btn" data-variant="primary" data-state="loading" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>保存中</button>
+    </div>
+  </section>
+
+  <section class="sb-section" data-catalog="form-input">
+    <h2 class="h2">入力欄</h2>
+    <div class="grid">
+      <label class="field span-half"><span class="label">通常</span><input class="input" placeholder="入力してください"></label>
+      <label class="field span-half" data-state="focus"><span class="label">フォーカス</span><input class="input is-focus" value="入力中"></label>
+      <label class="field span-half" data-state="error"><span class="label">エラー</span><input class="input" aria-invalid="true" value="abc"><span class="help help--error">半角数字で入力してください</span></label>
+    </div>
+  </section>
+
+  <section class="sb-section" data-catalog="form-select">
+    <h2 class="h2">選択欄</h2>
+    <div class="grid">
+      <label class="field span-half"><span class="label">通常</span><select class="select"><option>選んでください</option></select></label>
+      <label class="field span-half"><span class="label">フォーカス</span><select class="select is-focus"><option>A</option></select></label>
+      <label class="field span-half"><span class="label">エラー</span><select class="select" aria-invalid="true"><option>未選択</option></select><span class="help help--error">選んでください</span></label>
+    </div>
+  </section>
+
+  <section class="sb-section" data-catalog="form-checkbox">
+    <h2 class="h2">チェックボックス</h2>
+    <div class="sb-demo">
+      <label class="checkbox"><input type="checkbox"> 通常</label>
+      <label class="checkbox"><input type="checkbox" class="is-focus"> フォーカス</label>
+      <label class="checkbox" data-state="error"><input type="checkbox" aria-invalid="true"> 同意が必要です</label>
+    </div>
+  </section>
+
+  <section class="sb-section" data-catalog="card">
+    <h2 class="h2">カード</h2>
+    <p class="caption">ヘッダー・フッターは上下 --space-4 / 左右 --space-6、ボディは --space-6。</p>
+    <article class="card">
+      <header class="card__header"><h3 class="h3">カードの見出し</h3></header>
+      <div class="card__body"><p class="body">本文。部品の間は --space-4。</p></div>
+      <footer class="card__footer btn-group"><button class="btn" data-variant="secondary">戻る</button><button class="btn" data-variant="primary">保存</button></footer>
+    </article>
+  </section>
+
+  <section class="sb-section" data-catalog="responsive">
+    <h2 class="h2">レスポンシブ</h2>
+    <div class="table-wrap"><table class="table body">
+      <thead><tr><th>部品</th><th>Mobile(&lt;640px)</th><th>Tablet(640–1024px)</th><th>Desktop(&gt;1024px)</th></tr></thead>
+      <tbody>
+        <tr><td>H1</td><td>H2 の大きさに縮める</td><td colspan="2">H1</td></tr>
+        <tr><td>ボタン群</td><td>縦積み・幅いっぱい</td><td colspan="2">横並び</td></tr>
+        <tr><td>タップ領域</td><td colspan="3">ボタン・入力・リンクは最小 --tap-target-min(44px)</td></tr>
+        <tr><td>.row</td><td>縦積み</td><td colspan="2">横並び</td></tr>
+      </tbody>
+    </table></div>
+    <div class="row"><button class="btn" data-variant="secondary">左</button><button class="btn" data-variant="primary">右</button></div>
+  </section>
+
+  <section class="sb-section" data-catalog="layout-shell">
+    <h2 class="h2">レイアウトの骨格</h2>
+    <p class="body">コンテナの最大幅は --container-max(1200px)。Desktop はヘッダー + 左サイドバー(--sidebar-width)+ 本文、Mobile・Tablet はヘッダー + 本文 + 下部ボトムバー。</p>
+  </section>
+
+  <section class="sb-section" data-catalog="grid">
+    <h2 class="h2">グリッド</h2>
+    <p class="caption">Desktop 12 / Tablet 8 / Mobile 4 カラム。間は --grid-gutter。</p>
+    <div class="grid">
+      <div class="sb-cell">1</div><div class="sb-cell">2</div><div class="sb-cell">3</div><div class="sb-cell">4</div>
+      <div class="sb-cell">5</div><div class="sb-cell">6</div><div class="sb-cell">7</div><div class="sb-cell">8</div>
+      <div class="sb-cell">9</div><div class="sb-cell">10</div><div class="sb-cell">11</div><div class="sb-cell">12</div>
+    </div>
+  </section>
+
+  <section class="sb-section" data-catalog="navigation">
+    <h2 class="h2">ナビゲーション</h2>
+    <p class="body">Desktop: 左サイドバーの縦並び(.shell__sidebar)。Mobile・Tablet: 画面下に固定のボトムバー(.bottom-nav、最大 5 項目)。現在地は aria-current="page"。</p>
+    <nav class="stack" aria-label="見本">
+      <a class="nav-link" href="#" aria-current="page">一覧</a>
+      <a class="nav-link" href="#">設定</a>
+    </nav>
+  </section>
+</main>
+</body>
+</html>
